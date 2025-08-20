@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>System Breach</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    font-family: 'Share Tech Mono', monospace;
+    color: #ccc;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* البداية */
+#introImage, #finalImage {
+    margin-bottom: 20px;
+}
+#introImage img, #finalImage img {
+    max-width: 300px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #fff;
+}
+
+#typewriter {
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-shadow: 0 0 10px #fff;
+    max-width: 800px;
+    padding: 0 20px;
+    margin: 0 auto;
+}
+
+/* صفحة الاختراق */
+.container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 2s ease-out forwards;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.container h1 {
+    font-size: 3em;
+    color: #fff;
+    text-shadow: 0 0 20px #fff, 0 0 40px rgb(255, 255, 255);
+    margin: 10px 0;
+}
+
+.container p {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 20px;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font-size: 1em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- البداية -->
+<div id="introScreen">
+    <div id="introImage">
+        <img src="https://cdn.discordapp.com/attachments/1318563877281337417/1407750468423385099/image.png?ex=68a73d4a&is=68a5ebca&hm=210cf4c02e03a0e00b948a6fad0fa6414f080f77d793b149ef59e6a4465a13fb&" alt="Intro Image">
+    </div>
+    <div id="typewriter"></div>
+</div>
+
+<!-- واجهة الاختراق -->
+<div class="container" id="finalMessage">
+    <div id="finalImage">
+        <img src="https://cdn.discordapp.com/attachments/1318563877281337417/1407750468423385099/image.png?ex=68a73d4a&is=68a5ebca&hm=210cf4c02e03a0e00b948a6fad0fa6414f080f77d793b149ef59e6a4465a13fb&" alt="Final Image">
+    </div>
+    <h1>HACKED !!!</h1>
+    <p>صلو على النبي</p>
+    <p>Hi, I'm FaS.</p>
+    <p>If you want to stop me, the only way it's kill me.</p>
+    <a href="#" class="btn">user@207-$</a>
+    <a href="https://discord.gg/207" class="btn">discord.gg/207</a>
+</div>
+
+<!-- الصوت -->
+<audio id="bgSound" src="https://cdn.discordapp.com/attachments/1405523237328392274/1407754902918397982/Desktop_2025.08.20_-_18.48.26.05_audio-extractor.net.mp3?ex=68a7416b&is=68a5efeb&hm=6654afc00b05adb9258fa78cdc0e814da9f93536d96053b7a22a63b80691d4e5&"></audio>
+
+<script>
+const text = "Initializing system...\nBypassing firewall...\nDecrypting data...\n\nSystem Breach Detected...";
+let index = 0;
+const speed = 60; 
+const typewriterElement = document.getElementById("typewriter");
+
+// التايب رايتر
+function typeWriter() {
+    if (index < text.length) {
+        typewriterElement.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+    } else {
+        setTimeout(() => {
+            document.getElementById("introScreen").style.display = "none";
+            document.getElementById("finalMessage").style.display = "flex";
+        }, 1000);
+    }
+}
+
+window.onload = typeWriter;
+
+// تشغيل الصوت عند الضغط على الشاشة
+document.body.addEventListener("click", () => {
+    const audio = document.getElementById("bgSound");
+    audio.play();
+});
+</script>
+
+</body>
+</html>
